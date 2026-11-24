@@ -47,4 +47,10 @@ public class ExchangeService {
     public List<ExchangeOperation> getUserOperations(User user) {
         return operationRepository.findByUser(user);
     }
+    // Считаем общую сумму комиссий
+    public double getTotalCommission() {
+        return operationRepository.findAll().stream()
+                .mapToDouble(ExchangeOperation::getCommission)
+                .sum();
+    }
 }
