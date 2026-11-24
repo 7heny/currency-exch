@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Главная - Обменник валют</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: #343a40; color: white; padding: 15px 30px; }
+        .header a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; }
+        .header a:hover { text-decoration: underline; }
+        .container { max-width: 800px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; margin-top: 20px; font-weight: bold; }
+        .btn:hover { background-color: #218838; }
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body>
+
+<!-- Шапка сайта -->
+<div class="header">
+    <h2>💱 Обменник валют</h2>
+    <div>
+        <a href="/">Главная</a>
+        <a href="/exchange">Обмен</a>
+        <a href="/my-operations">Мои операции</a>
+        <!-- Кнопка выхода -->
+        <a href="/logout" style="color: #ff6b6b;">Выйти</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Актуальные курсы валют</h1>
+    <p class="text-center" style="color: gray;">Базовая валюта: Российский рубль (RUB)</p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Код</th>
+            <th>Название валюты</th>
+            <th>Курс к RUB</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Цикл по всем валютам, которые мы передали из контроллера -->
+        <tr th:each="currency : ${currencies}">
+            <td><strong th:text="${currency.code}"></strong></td>
+            <td th:text="${currency.name}"></td>
+            <td th:text="${currency.rateToBase}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <a href="/exchange" class="btn">Перейти к обмену</a>
+    </div>
+</div>
+
+</body>
+</html>
