@@ -6,6 +6,7 @@ import com.example.currency_exchange.model.User;
 import com.example.currency_exchange.repository.ExchangeOperationRepository;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class ExchangeService {
@@ -41,5 +42,9 @@ public class ExchangeService {
         operation.setTimestamp(LocalDateTime.now());
 
         return operationRepository.save(operation);
+    }
+    // Получить историю операций конкретного пользователя
+    public List<ExchangeOperation> getUserOperations(User user) {
+        return operationRepository.findByUser(user);
     }
 }
