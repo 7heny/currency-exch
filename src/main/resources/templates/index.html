@@ -27,6 +27,8 @@
         <a href="/">Главная</a>
         <a href="/exchange">Обмен</a>
         <a href="/my-operations">Мои операции</a>
+        <!-- Кнопка админ панели -->
+        <a href="/admin" th:if="${#authorization.expression('hasRole(''ADMIN'')')}" style="color: #ffc107;">⚙️ Админ панель</a>
         <!-- Кнопка выхода -->
         <a href="/logout" style="color: #ff6b6b;">Выйти</a>
     </div>

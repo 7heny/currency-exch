@@ -19,7 +19,7 @@ public class DataInitializer {
         return args -> {
             // Админ
             if (userRepository.findByUsername("admin").isEmpty()) {
-                userRepository.save(new User("admin", passwordEncoder.encode("admin"), "ROLE_ADMIN"));
+                userRepository.save(new User("admin", passwordEncoder.encode("admin123"), "ROLE_ADMIN"));
             }
 
             // Добавляем валюты, если база пуста
