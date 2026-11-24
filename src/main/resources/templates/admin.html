@@ -38,7 +38,10 @@
     <div>
         <a href="/">Главная</a>
         <a href="/exchange">Обмен</a>
-        <a href="/logout" style="color: #ff6b6b;">Выйти</a>
+        <form action="/logout" method="post" style="display: inline; margin-left: 20px;">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit" style="background: none; border: none; color: #ff6b6b; cursor: pointer; font-weight: bold; font-size: 16px; padding: 0;">Выйти</button>
+        </form>
     </div>
 </div>
 
