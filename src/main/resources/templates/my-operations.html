@@ -19,18 +19,21 @@
 <body>
 
 <div class="header">
-    <h2>💱 Обменник валют</h2>
+    <a href="/" style="text-decoration: none; color: white;">
+        <h2 style="margin: 0;">💱 Обменник валют</h2>
+    </a>
     <div>
         <a href="/" style="margin-right: 15px; text-decoration: none; color: white;">Главная</a>
         <a href="/exchange" style="margin-right: 15px; text-decoration: none; color: white;">Обмен</a>
         <a href="/my-operations" style="margin-right: 15px; text-decoration: none; color: white;">Мои операции</a>
 
-        <!-- Кнопка админ панели-->
+        <!-- Кнопка админ панели -->
         <a href="/admin" th:if="${#authorization.expression('hasRole(''ADMIN'')')}" style="margin-right: 15px; text-decoration: none; color: #ffc107; font-weight: bold;">⚙️ Админка</a>
 
+        <!-- Кнопка выхода (форма POST) -->
         <form action="/logout" method="post" style="display: inline;">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-            <button type="submit" style="background: none; border: none; color: #ff6b6b; cursor: pointer; font-weight: bold; font-size: 16px; padding: 0; margin-left: 15px;">Выйти</button>
+            <button type="submit" style="background: none; border: none; color: #ff6b6b; cursor: pointer; font-weight: bold; font-size: 16px; padding: 0;">Выйти</button>
         </form>
     </div>
 </div>
