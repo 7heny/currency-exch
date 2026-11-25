@@ -4,20 +4,33 @@
     <title>Главная - Обменник валют</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; }
-        .header { display: flex; justify-content: space-between; align-items: center; background: #343a40; color: white; padding: 15px 30px; }
+                .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #343a40;
+            color: white;
+            padding: 15px 30px;
+
+            /* закругления и отступы*/
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 900px; /* Ширина такая же, как у контейнера с контентом */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
 
         /* Стили для ссылок в шапке */
          .header a {
             color: white;
-            text-decoration: none !important; /* Жестко убираем подчеркивание */
+            text-decoration: none !important;
             margin-left: 20px;
             font-weight: bold;
             transition: transform 0.2s ease, color 0.2s ease;
             display: inline-block;
-            border: none; /* Убираем возможные рамки */
+            border: none;
         }
 
-        /* Эффект при наведении: сжимается и становится фиолетовым */
+        /* Эффект при наведении */
         .header a:hover {
             transform: scale(0.95);
             color: #b388ff; /* Светло-фиолетовый цвет */
@@ -33,7 +46,6 @@
         .header-title:hover {
             color: #b388ff;
         }
-        .header a:hover { text-decoration: underline; }
         .container { max-width: 800px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
         h1 { text-align: center; color: #333; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
