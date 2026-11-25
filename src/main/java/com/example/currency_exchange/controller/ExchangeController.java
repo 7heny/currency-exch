@@ -45,24 +45,31 @@ public class ExchangeController {
                                   @RequestParam Double amount,
                                   RedirectAttributes redirectAttributes) {
 
-        // 1. Получаем текущего залогиненного пользователя
+        // Получаем текущего пользователя
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
         User currentUser = userRepository.findByUsername(username).orElseThrow();
 
-        // 2. Находим валюты в базе
+        // Проверяем, является ли он админом
+        boolean isAdmin = currentUser.getRole().equals("ROLE_ADMIN");
+
         Currency from = currencyService.getAllCurrencies().stream()
                 .filter(c -> c.getId().equals(fromCurrencyId)).findFirst().orElseThrow();
         Currency to = currencyService.getAllCurrencies().stream()
                 .filter(c -> c.getId().equals(toCurrencyId)).findFirst().orElseThrow();
 
-        // 3. Выполняем обмен через сервис
         try {
-            exchangeService.exchange(currentUser, from, to, amount);
-            redirectAttributes.addFlashAttribute("success", "Обмен успешно выполнен!");
+            // Передаем флаг isAdmin в сервис
+            exchangeService.exchange(currentUser, from, to, amount, isAdmin);
+
+            if (isAdmin) {
+                redirectAttributes.addFlashAttribute("success", "Тестовый обмен выполнен! (Не учитывается в статистике)");
+            } else {
+                redirectAttributes.addFlashAttribute("success", "Обмен успешно выполнен!");
+            }
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Ошибка при обмене: " + e.getMessage());
         }
 
-        return "redirect:/exchange"; // Возвращаемся на ту же страницу
+        return "redirect:/exchange";
     }
 }

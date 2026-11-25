@@ -22,6 +22,8 @@ public class ExchangeOperation {
     @ManyToOne
     private Currency fromCurrency; // Из какой валюты
 
+    private boolean isTest = false; // По умолчанию операция реальная
+
     @ManyToOne
     private Currency toCurrency; // В какую валюту
 
@@ -58,4 +60,12 @@ public class ExchangeOperation {
 
     public LocalDateTime getTimestamp() { return timestamp; }
     public void setTimestamp(LocalDateTime timestamp) { this.timestamp = timestamp; }
+
+    public boolean isTest() {
+        return isTest;
+    }
+
+    public void setTest(boolean test) {
+        isTest = test;
+    }
 }

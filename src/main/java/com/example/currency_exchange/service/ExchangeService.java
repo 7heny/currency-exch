@@ -18,7 +18,7 @@ public class ExchangeService {
     }
 
     // Логика обмена: считаем курс и комиссию 1%
-    public ExchangeOperation exchange(User user, Currency from, Currency to, Double amount) {
+    public ExchangeOperation exchange(User user, Currency from, Currency to, Double amount, boolean isTest) {
         // 1. Считаем сумму в базовой валюте (например, в рублях)
         double amountInBase = amount * from.getRateToBase();
 
@@ -40,6 +40,7 @@ public class ExchangeService {
         operation.setResultAmount(resultAmount);
         operation.setCommission(commissionInBase); // Сохраняем комиссию в базовой валюте
         operation.setTimestamp(LocalDateTime.now());
+        operation.setTest(isTest);
 
         return operationRepository.save(operation);
     }
@@ -50,6 +51,7 @@ public class ExchangeService {
     // Считаем общую сумму комиссий
     public double getTotalCommission() {
         return operationRepository.findAll().stream()
+                .filter(op -> !op.isTest()) // <-- Игнорируем тестовые
                 .mapToDouble(ExchangeOperation::getCommission)
                 .sum();
     }
