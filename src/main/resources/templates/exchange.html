@@ -13,6 +13,50 @@
         .error { color: red; background: #f8d7da; padding: 10px; border-radius: 4px; margin-bottom: 15px; }
         .row { display: flex; gap: 15px; }
         .row > div { flex: 1; }
+                /* Стили шапки */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #343a40;
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none !important;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: transform 0.2s ease, color 0.2s ease;
+            display: inline-block;
+            border: none;
+        }
+
+        /* Анимация ссылок */
+        .header a:hover {
+            transform: scale(0.95);
+            color: #b388ff;
+            text-decoration: none !important;
+        }
+
+        .header-title {
+            color: white;
+            text-decoration: none !important;
+            transition: color 0.2s ease;
+        }
+        .header-title:hover {
+            color: #b388ff;
+        }
+
+        /* Анимация для кнопки выхода */
+        .header button {
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .header button:hover {
+            transform: scale(0.95);
+            color: #b388ff !important;
+        }
     </style>
 </head>
 <body>
