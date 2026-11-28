@@ -46,7 +46,7 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage("/login") // Наша кастомная страница логина
+                        .loginPage("/login") // страница логина
                         .defaultSuccessUrl("/", true) // После входа кидаем на главную
                         .permitAll()
                 )
